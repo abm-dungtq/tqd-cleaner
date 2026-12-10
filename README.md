@@ -11,9 +11,21 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows%20%7C%20macOS-2b2b2b" alt="Windows | macOS">
-  <img src="https://img.shields.io/badge/Version-1.0.0-0ea5a4" alt="Version 1.0.0">
+  <a href="https://github.com/abm-dungtq/tqd-cleaner/releases/latest"><img src="https://img.shields.io/github/v/release/abm-dungtq/tqd-cleaner?color=0ea5a4&label=Release" alt="Release"></a>
+  <a href="https://github.com/abm-dungtq/tqd-cleaner/actions/workflows/check.yml"><img src="https://github.com/abm-dungtq/tqd-cleaner/actions/workflows/check.yml/badge.svg" alt="CI Checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0ea5a4" alt="MIT License"></a>
 </p>
+
+## Tải về & Cài đặt
+
+Tải bộ cài mới nhất tại [GitHub Releases](https://github.com/abm-dungtq/tqd-cleaner/releases/latest):
+
+- **macOS (Apple Silicon M1/M2/M3/M4):** `TQD-Cleaner-macOS-arm64.dmg`
+- **macOS (Intel x64):** `TQD-Cleaner-macOS-x64.dmg`
+- **Windows (x64):** `TQD-Cleaner-Setup.exe`
+
+> **Lưu ý trên macOS:** Nếu bản `.dmg` chưa được ký chứng chỉ Apple Developer ID và macOS Gatekeeper hiển thị cảnh báo, mở Terminal sau khi kéo vào `/Applications` và chạy:
+> `xattr -cr /Applications/TQD-Cleaner.app`
 
 ## Vì sao có TQD-Cleaner?
 

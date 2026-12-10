@@ -9,7 +9,7 @@ const FALLBACK_INFO: AppInfo = {
   version: "1.0.0",
   os: typeof navigator !== "undefined" ? navigator.platform : "",
   license: "MIT",
-  repo_url: "",
+  repo_url: "https://github.com/abm-dungtq/tqd-cleaner",
 };
 
 export default function About({ compact = false }: { compact?: boolean }) {

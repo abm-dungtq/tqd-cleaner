@@ -14,6 +14,11 @@ dependencies = [
     "pywebview>=5.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/abm-dungtq/tqd-cleaner"
+Repository = "https://github.com/abm-dungtq/tqd-cleaner"
+Issues = "https://github.com/abm-dungtq/tqd-cleaner/issues"
+
 [project.scripts]
 tqd-cleaner = "main:main"
 

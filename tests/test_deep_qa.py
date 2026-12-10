@@ -186,7 +186,7 @@ class TestVibeApi(unittest.TestCase):
         sym = os.path.join(dd, "SymApp")
         for d in (victim, pinned, outside):
             os.makedirs(d)
-        os.symlink(outside, sym)
+        os.symlink(outside, sym, target_is_directory=True)
         self.api.pin_add(pinned)
 
         with patch("os.path.expanduser", side_effect=_fake_expanduser(home)), patch("web.vibe.IS_MAC", True):

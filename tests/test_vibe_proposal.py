@@ -244,10 +244,20 @@ class TestVibecodingProposalPillars(unittest.TestCase):
         fake_tmp = os.path.join(self.tmp, "cli-tmp")
         os.makedirs(fake_home)
         os.makedirs(fake_tmp)
-        env = {**os.environ, "HOME": fake_home, "TMPDIR": fake_tmp}
+        env = {
+            **os.environ,
+            "HOME": fake_home,
+            "USERPROFILE": fake_home,
+            "TMPDIR": fake_tmp,
+            "TEMP": fake_tmp,
+            "TMP": fake_tmp,
+            "LOCALAPPDATA": os.path.join(fake_home, "AppData", "Local"),
+            "APPDATA": os.path.join(fake_home, "AppData", "Roaming"),
+            "PYTHONIOENCODING": "utf-8",
+        }
         proc = subprocess.run(
             [sys.executable, os.path.join(ROOT, "main.py"), "--dry-run", "--json"],
-            cwd=ROOT, env=env, capture_output=True, text=True, timeout=30,
+            cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", timeout=30,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)

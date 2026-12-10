@@ -55,6 +55,7 @@ class TestStandaloneSeparationAudit(unittest.TestCase):
         from core import update
 
         self.assertEqual(update.VERSION, "1.0.0")
+        self.assertEqual(update.REPO, "abm-dungtq/tqd-cleaner")
         assets = [
             {"name": "TQD-Cleaner-Setup.exe"},
             {"name": "TQD-Cleaner-macOS-arm64.dmg"},
@@ -72,6 +73,7 @@ class TestStandaloneSeparationAudit(unittest.TestCase):
         self.assertEqual(info["name"], "TQD-Cleaner")
         self.assertEqual(info["version"], "1.0.0")
         self.assertEqual(info["license"], "MIT")
+        self.assertEqual(info["repo_url"], "https://github.com/abm-dungtq/tqd-cleaner")
         self.assertNotIn("sonbeat/kleaner", info["repo_url"])
         self.assertFalse(hasattr(vibe_guards, "LEGACY_SETTINGS_PATH"))
 

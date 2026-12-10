@@ -589,14 +589,14 @@ class TestSecurityAndPathHardening(unittest.TestCase):
             fh.write(b"important")
 
         link_dir = os.path.join(allowed, "link_dir")
-        os.symlink(outside, link_dir)
+        os.symlink(outside, link_dir, target_is_directory=True)
         escaped_path = os.path.join(link_dir, "keep_me.txt")
 
         self.assertFalse(is_safe_target(escaped_path, [allowed]))
         desktop = os.path.expanduser("~/Desktop")
         if os.path.isdir(desktop):
             link_desk = os.path.join(allowed, "link_desk")
-            os.symlink(desktop, link_desk)
+            os.symlink(desktop, link_desk, target_is_directory=True)
             self.assertFalse(is_safe_target(os.path.join(link_desk, "keep_me.txt"), [allowed]))
 
         rule = CleanRule(
