@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 export default function Modal({
   onClose,
@@ -16,7 +17,7 @@ export default function Modal({
     return () => document.removeEventListener("keydown", k);
   }, [onClose]);
 
-  return (
+  const node = (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] px-5 backdrop-blur-[2px]"
       onClick={onClose}
@@ -33,4 +34,6 @@ export default function Modal({
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(node, document.body) : node;
 }

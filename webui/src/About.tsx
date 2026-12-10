@@ -6,10 +6,16 @@ import Modal from "./ui/Modal";
 
 const FALLBACK_INFO: AppInfo = {
   name: "TQD-Cleaner",
-  version: "1.0.0",
+  version: "1.1.0",
   os: typeof navigator !== "undefined" ? navigator.platform : "",
   license: "MIT",
   repo_url: "https://github.com/abm-dungtq/tqd-cleaner",
+  author: {
+    name: "DũngTQ",
+    phone: "0976202028",
+    website: "Tqd.me",
+    url: "https://tqd.me",
+  },
 };
 
 export default function About({ compact = false }: { compact?: boolean }) {
@@ -74,7 +80,7 @@ export default function About({ compact = false }: { compact?: boolean }) {
         <Modal wide onClose={() => setOpen(false)}>
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <img src="./logo.png" alt="" className="size-10 rounded-xl bg-field p-1" />
+              <img src="./logo.png" alt="TQD-Cleaner logo" className="size-12 shrink-0 rounded-xl shadow-sm" />
               <div>
                 <h2 className="text-[17px] font-semibold tracking-tight">{info.name}</h2>
                 <div className="mt-0.5 text-[13px] text-muted">
@@ -105,6 +111,28 @@ export default function About({ compact = false }: { compact?: boolean }) {
                 Một phần nền tảng quét ban đầu được phát triển từ{" "}
                 <span className="font-mono-path text-foreground">Kleaner v2.1.1</span> (giấy phép MIT, &copy; 2026 SONBEAT).
               </p>
+            </div>
+
+            <div className="pt-4">
+              <div className="font-semibold text-foreground">Người phát triển</div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[14px]">
+                <span className="font-semibold text-foreground">{info.author?.name || "DũngTQ"}</span>
+                <a
+                  href={`tel:${info.author?.phone || "0976202028"}`}
+                  className="font-mono-path text-muted transition-colors hover:text-foreground"
+                >
+                  {info.author?.phone || "0976202028"}
+                </a>
+                <a
+                  href={info.author?.url || "https://tqd.me"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:underline"
+                >
+                  {info.author?.website || "Tqd.me"}
+                  <ArrowSquareOut size={14} weight="bold" />
+                </a>
+              </div>
             </div>
 
             <div className="pt-4">

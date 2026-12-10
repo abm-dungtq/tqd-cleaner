@@ -4,10 +4,10 @@ import { CircleNotch } from "@phosphor-icons/react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent text-on-accent hover:brightness-110",
+  primary: "bg-accent text-on-accent shadow-[inset_0_1px_0_rgba(248,250,251,0.22)] hover:brightness-110",
   secondary: "border border-line bg-field text-foreground hover:border-accent hover:bg-field-hi",
   ghost: "text-muted hover:bg-field hover:text-foreground",
-  danger: "bg-bad text-white hover:brightness-110 disabled:bg-field disabled:text-muted disabled:opacity-100",
+  danger: "bg-[#c81e1e] text-[#f8fafb] shadow-[inset_0_1px_0_rgba(248,250,251,0.18)] hover:bg-[#b91c1c] disabled:bg-field disabled:text-muted disabled:opacity-100",
 };
 
 export default function Button({

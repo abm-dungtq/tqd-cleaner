@@ -1,9 +1,9 @@
 ; Inno Setup Script for TQD-Cleaner (MIT License)
 #define MyAppName "TQD-Cleaner"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.1.0"
 #endif
-#define MyAppPublisher "TQD"
+#define MyAppPublisher "DũngTQ (Tqd.me)"
 #define MyAppExeName "TQD-Cleaner.exe"
 
 [Setup]
@@ -11,6 +11,8 @@ AppId={{F064D566-9FF4-4E86-A8D6-4CEFED4D9AF2}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+AppPublisherURL=https://tqd.me
+AppSupportPhone=0976202028
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes

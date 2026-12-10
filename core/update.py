@@ -11,7 +11,7 @@ import tempfile
 import time
 from typing import Any, Dict, List, Optional
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 REPO = os.environ.get("TQD_CLEANER_UPDATE_REPO", "abm-dungtq/tqd-cleaner")
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 CURL = ["curl", "-fsSL", "-A", "TQD-Cleaner"]

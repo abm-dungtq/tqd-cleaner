@@ -131,6 +131,14 @@ Có thể gọi trực tiếp tệp thực thi đã cài đặt hoặc chạy qu
 
 ---
 
+## Người phát triển & Liên hệ
+
+- **Tác giả:** DũngTQ
+- **Điện thoại / Zalo:** `0976202028`
+- **Website:** [Tqd.me](https://tqd.me)
+
+---
+
 ## Đóng góp và Giấy phép MIT
 
 - Phát hành dưới [`LICENSE`](LICENSE) (Giấy phép MIT, Copyright (c) 2026 TQD).

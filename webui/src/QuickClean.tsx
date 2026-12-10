@@ -220,7 +220,7 @@ export default function QuickClean() {
               }`}
             >
               <span>{ch.label}</span>
-              <span className="tabular-nums opacity-70">{ch.count}</span>
+              <span className={`tabular-nums ${filter === ch.id ? "text-muted" : ""}`}>{ch.count}</span>
             </button>
           ))}
         </div>

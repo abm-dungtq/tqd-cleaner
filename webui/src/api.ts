@@ -33,7 +33,15 @@ export type Group = { group: string; total: number; can: number; rows: Row[] };
 export type Dir = { path: string; name: string; total: number; parent: string; rows: Row[] };
 
 export type App = { i: number; name: string; size: number; last: number | null };
-export type AppInfo = { name: string; version: string; os: string; repo_url: string; license?: string };
+export type AppAuthor = { name: string; phone: string; website: string; url: string };
+export type AppInfo = {
+  name: string;
+  version: string;
+  os: string;
+  repo_url: string;
+  license?: string;
+  author?: AppAuthor;
+};
 export type Disk = {
   name: string;
   media: string;

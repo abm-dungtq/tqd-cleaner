@@ -85,8 +85,8 @@ export default function App() {
   const sidebarContent = (
     <>
       <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <img src="./logo.png" alt="" className="size-8 shrink-0 rounded-lg bg-field p-0.5" />
+        <div className="flex min-w-0 items-center gap-3">
+          <img src="./logo.png" alt="TQD-Cleaner" className="size-10 shrink-0 rounded-xl shadow-sm" />
           <div className="min-w-0">
             <div className="truncate text-[17px] font-semibold tracking-[-0.02em]">TQD-Cleaner</div>
             <div className="truncate text-[13px] text-muted">Storage Workbench</div>
@@ -111,9 +111,9 @@ export default function App() {
               type="button"
               aria-current={active ? "page" : undefined}
               onClick={() => go(key)}
-              className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px] font-medium transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`relative flex cursor-pointer items-center gap-3 rounded-lg px-3.5 py-2 text-left text-[14px] font-medium transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 active
-                  ? "bg-[var(--nav)] text-foreground shadow-[var(--nav-shadow)]"
+                  ? "bg-[var(--nav)] text-foreground shadow-[var(--nav-shadow)] before:absolute before:inset-y-2 before:left-1 before:w-[3px] before:rounded-full before:bg-accent"
                   : "text-muted hover:bg-field hover:text-foreground"
               }`}
             >
@@ -176,6 +176,20 @@ export default function App() {
             </button>
           ))}
         </div>
+
+        <div className="flex items-center justify-between px-2 pt-0.5 text-[13px] text-muted">
+          <span>
+            Dev: <b className="font-medium text-foreground">DũngTQ</b>
+          </span>
+          <a
+            href="https://tqd.me"
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono-path text-accent hover:underline"
+          >
+            Tqd.me
+          </a>
+        </div>
       </div>
     </>
   );
@@ -192,7 +206,7 @@ export default function App() {
           <List size={20} weight="bold" />
         </button>
         <div className="flex items-center gap-2">
-          <img src="./logo.png" alt="" className="size-6 rounded-md" />
+          <img src="./logo.png" alt="TQD-Cleaner" className="size-7 rounded-lg" />
           <span className="text-[15px] font-semibold tracking-tight">TQD-Cleaner</span>
         </div>
         <div className="text-[13px] font-semibold tabular-nums text-ok">{reclaim.scanned ? fmt(reclaim.bytes) : ""}</div>
@@ -203,7 +217,7 @@ export default function App() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-62 shrink-0 flex-col border-r border-line bg-surface p-3 transition-transform duration-200 md:static md:w-62 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-line bg-surface p-3 transition-transform duration-200 md:static md:w-64 md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

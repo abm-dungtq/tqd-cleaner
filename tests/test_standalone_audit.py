@@ -54,7 +54,7 @@ class TestStandaloneSeparationAudit(unittest.TestCase):
     def test_update_version_and_arch_asset_matching(self):
         from core import update
 
-        self.assertEqual(update.VERSION, "1.0.0")
+        self.assertEqual(update.VERSION, "1.1.0")
         self.assertEqual(update.REPO, "abm-dungtq/tqd-cleaner")
         assets = [
             {"name": "TQD-Cleaner-Setup.exe"},
@@ -71,9 +71,13 @@ class TestStandaloneSeparationAudit(unittest.TestCase):
 
         info = Api().app_info()
         self.assertEqual(info["name"], "TQD-Cleaner")
-        self.assertEqual(info["version"], "1.0.0")
+        self.assertEqual(info["version"], "1.1.0")
         self.assertEqual(info["license"], "MIT")
         self.assertEqual(info["repo_url"], "https://github.com/abm-dungtq/tqd-cleaner")
+        self.assertEqual(info["author"]["name"], "DũngTQ")
+        self.assertEqual(info["author"]["phone"], "0976202028")
+        self.assertEqual(info["author"]["website"], "Tqd.me")
+        self.assertEqual(info["author"]["url"], "https://tqd.me")
         self.assertNotIn("sonbeat/kleaner", info["repo_url"])
         self.assertFalse(hasattr(vibe_guards, "LEGACY_SETTINGS_PATH"))
 

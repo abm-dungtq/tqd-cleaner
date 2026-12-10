@@ -15,6 +15,16 @@ const TIER_LABEL: Record<Tier, string> = {
   3: "T3 · Thủ công",
 };
 
+const GROUP_ORDER = [
+  "Vibecoding & AI",
+  "Trình duyệt",
+  "Zalo",
+  "Bản cập nhật & Bộ cài cũ",
+  "Hệ thống macOS",
+  "Hệ thống Windows",
+  "File trùng",
+];
+
 export default function CatList(p: {
   cats: Cat[];
   sel: Set<string>;
@@ -22,8 +32,14 @@ export default function CatList(p: {
   onToggle: (ids: string[], on: boolean) => void;
   onDetails: (c: Cat) => void;
 }) {
-  const groups = new Map<string, Cat[]>();
-  for (const c of p.cats) groups.set(c.group, [...(groups.get(c.group) ?? []), c]);
+  const byGroup = new Map<string, Cat[]>();
+  for (const c of p.cats) byGroup.set(c.group, [...(byGroup.get(c.group) ?? []), c]);
+  const orderedKeys = [...byGroup.keys()].sort((a, b) => {
+    const ia = GROUP_ORDER.indexOf(a);
+    const ib = GROUP_ORDER.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+  const groups = new Map<string, Cat[]>(orderedKeys.map((k) => [k, byGroup.get(k)!]));
 
   if (!groups.size) {
     return (

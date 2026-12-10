@@ -176,7 +176,7 @@ export default function DryRunModal({ onClose }: { onClose: () => void }) {
                       <div className="font-mono-path truncate text-[13px] text-muted" title={it.path}>
                         {it.path}
                       </div>
-                      <div className="truncate text-[13px] text-muted/80">{it.reason}</div>
+                      <div className="truncate text-[13px] text-muted">{it.reason}</div>
                     </div>
                     <span className="shrink-0 text-[14px] font-medium tabular-nums">{fmt(it.size)}</span>
                   </div>

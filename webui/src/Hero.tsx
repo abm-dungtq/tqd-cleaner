@@ -25,6 +25,33 @@ const SEG_PALETTE = [
   "#6366f1",
 ];
 
+const SHORT_LABELS: Record<string, string> = {
+  duplicates: "File trùng",
+  app_old_versions: "Bản app cũ",
+  app_updaters: "Bộ cài cập nhật",
+  capcut_junk: "Cache CapCut",
+  browser_cache: "Cache trình duyệt",
+  zalo_cache: "Cache Zalo",
+  zalo_media: "Media Zalo",
+  user_temp: "Tệp tạm",
+  recycle_bin: "Thùng rác",
+  windows_temp: "Nhật ký app",
+  crash_dumps: "Báo cáo lỗi",
+  delivery_opt: "Xcode Build",
+  ide_vsix_cache: "Extension IDE",
+  ide_runtime_caches: "Cache IDE AI",
+  ai_agent_caches: "Log AI Agent",
+  vibecoding_toolchains: "Toolchain Vibe",
+  npm_pip_cache: "NPM / PIP Cache",
+  docker_cache: "Rác Docker",
+  huggingface_cache: "HuggingFace",
+  ide_workspace_orphans: "Workspace cũ",
+  ai_orphan_blobs: "Model tải dở",
+  browser_revisions: "Browser cũ",
+  ephemeral_tool_envs: "Env _npx / uv",
+  agent_temp_sandboxes: "Sandbox AI",
+};
+
 function buildSegments(cats: Cat[], sel: Set<string>, found: number): Segment[] {
   if (found <= 0) return [];
   const nonZero = cats
@@ -92,7 +119,7 @@ export default function Hero(p: {
   const segments = buildSegments(p.cats, p.sel, found);
 
   return (
-    <section className="panel rise rounded-2xl p-6">
+    <section className="panel hero-panel rise rounded-2xl p-6">
       <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-6">
         <div className="min-w-0">
           <BigNum label={label} bytes={p.mode === "scan" ? found : p.selSize} />
@@ -119,7 +146,7 @@ export default function Hero(p: {
         </div>
       </div>
 
-      <div className="mt-5 flex h-2.5 w-full gap-[2px] overflow-hidden rounded-full bg-field">
+      <div className="mt-5 flex h-3 w-full gap-[2px] overflow-hidden rounded-full bg-field">
         {p.mode === "clean" ? (
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
@@ -151,7 +178,9 @@ export default function Hero(p: {
                 className="size-2 shrink-0 rounded-full"
                 style={{ background: seg.color, opacity: seg.active ? 1 : 0.35 }}
               />
-              <span className="max-w-44 truncate">{seg.label}</span>
+              <span className="whitespace-nowrap" title={seg.label}>
+                {SHORT_LABELS[seg.id] ?? seg.label}
+              </span>
               <span className="tabular-nums text-foreground/75">{fmt(seg.size)}</span>
             </span>
           ))}

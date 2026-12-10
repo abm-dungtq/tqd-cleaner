@@ -68,6 +68,12 @@ class SystemApi:
             "os": sys.platform,
             "license": "MIT",
             "repo_url": os.environ.get("TQD_CLEANER_REPO_URL", "https://github.com/abm-dungtq/tqd-cleaner"),
+            "author": {
+                "name": "DũngTQ",
+                "phone": "0976202028",
+                "website": "Tqd.me",
+                "url": "https://tqd.me",
+            },
         }
 
     def docker(self):
