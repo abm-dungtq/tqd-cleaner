@@ -175,6 +175,15 @@ class TestDebugFixes(unittest.TestCase):
         self.assertEqual(len(d), 1)
         self.assertTrue(d[0]["sys"])
 
+    def test_create_server_skips_reverse_dns_getfqdn(self):
+        dist_dir = os.path.join(ROOT, "webui", "dist")
+        with patch("socket.getfqdn", side_effect=AssertionError("must not call getfqdn")):
+            srv, _ = create_server(Api(), dist_dir, port=0)
+        try:
+            self.assertEqual(srv.server_name, "127.0.0.1")
+        finally:
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

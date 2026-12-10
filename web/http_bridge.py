@@ -8,6 +8,7 @@ import queue
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from urllib.parse import unquote, urlparse
 
 ALLOWED_METHODS = frozenset({
@@ -246,9 +247,16 @@ def create_server(api, dist_dir: str, port: int = 8765, extra_hosts=None):
             except OSError:
                 return self._send_json(500, {"error": "Read error"}, head_only=head_only)
 
-    ThreadingHTTPServer.allow_reuse_address = True
-    server = ThreadingHTTPServer(("127.0.0.1", port), BridgeHandler)
-    server.daemon_threads = True
+    class LocalHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+        def server_bind(self):
+            TCPServer.server_bind(self)
+            self.server_name = "127.0.0.1"
+            self.server_port = self.server_address[1]
+
+    server = LocalHTTPServer(("127.0.0.1", port), BridgeHandler)
     return server, token
 
 
