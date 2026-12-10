@@ -1,0 +1,103 @@
+name: Build Windows Installer & macOS DMGs
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+          cd webui; npm ci; npm run build; cd ..
+          python tools/generate_notices.py
+      - name: Build TQD-Cleaner.exe & TQD-Cleaner-Setup.exe
+        run: |
+          $v = python -c "from core.update import VERSION; print(VERSION)"
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -ne "v$v") { throw "Tag ${{ github.ref_name }} != VERSION $v in core/update.py" }
+          python -m PyInstaller --onefile --noconsole --name TQD-Cleaner --icon icon.ico --add-data "webui/dist;webui/dist" --add-data "notices;notices" --add-data "compact_docker.bat;." --collect-all webview --noconfirm main.py
+          Copy-Item "dist\TQD-Cleaner.exe" "TQD-Cleaner.exe" -Force
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe" /DMyAppVersion=$v installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TQD-Cleaner-Windows-Setup
+          path: TQD-Cleaner-Setup.exe
+
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+            dmg: TQD-Cleaner-macOS-arm64.dmg
+          - runner: macos-15-intel
+            arch: x64
+            dmg: TQD-Cleaner-macOS-x64.dmg
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import Developer ID certificate
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: |
+          [ -n "$CSC_LINK" ] || { echo "::warning::CSC_LINK not configured; building unsigned DMG"; exit 0; }
+          KC="$RUNNER_TEMP/sign.keychain-db"
+          KP=$(openssl rand -hex 16)
+          security create-keychain -p "$KP" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KP" "$KC"
+          printf '%s' "$CSC_LINK" | base64 --decode > "$RUNNER_TEMP/c.p12"
+          security import "$RUNNER_TEMP/c.p12" -k "$KC" -P "$CSC_KEY_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          rm "$RUNNER_TEMP/c.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          echo "SIGN_ID=$(security find-identity -v -p codesigning "$KC" | grep -m1 'Developer ID Application' | awk '{print $2}')" >> "$GITHUB_ENV"
+      - name: Build ${{ matrix.dmg }}
+        env:
+          DMG_NAME: ${{ matrix.dmg }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          chmod +x build_mac.sh
+          ./build_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TQD-Cleaner-macOS-${{ matrix.arch }}
+          path: ${{ matrix.dmg }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            TQD-Cleaner-Windows-Setup/TQD-Cleaner-Setup.exe
+            TQD-Cleaner-macOS-arm64/TQD-Cleaner-macOS-arm64.dmg
+            TQD-Cleaner-macOS-x64/TQD-Cleaner-macOS-x64.dmg

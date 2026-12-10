@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tqd-cleaner"
+version = "1.0.0"
+description = "Cross-platform disk cleanup and Vibecoding workbench for Windows and macOS."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "send2trash>=2.1.0",
+    "pywebview>=5.0",
+]
+
+[project.scripts]
+tqd-cleaner = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["core", "web"]

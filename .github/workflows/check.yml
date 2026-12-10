@@ -1,0 +1,48 @@
+name: CI Checks (Windows & macOS)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - name: Build WebUI
+        working-directory: webui
+        run: npm ci && npm run build
+      - name: Verify Python file length <= 300 lines
+        shell: bash
+        run: |
+          big=$(wc -l main.py web/*.py core/*.py | awk '$2 != "total" && $1 > 300')
+          [ -z "$big" ] || { echo "Exceeds 300-line limit:"; echo "$big"; exit 1; }
+      - name: Run unit tests and module selfchecks
+        shell: bash
+        run: |
+          python tools/generate_notices.py
+          python -m unittest discover -s tests -v
+          python -c "from core.disk_rules import _selfcheck_delete; _selfcheck_delete()"
+          python -c "from core.duplicates import _selfcheck; _selfcheck()"
+          python -c "from core.apps_mac import _selfcheck; _selfcheck()"
+          python -m core.path_risk
+          python -m core.workspace_age
+          python -m core.health
+          python -m core.icons
+          python -c "from core.apps import installed_apps, unused_apps; a = installed_apps(); print(len(a), 'app'); unused_apps(a)"
+          python -c "from core.disk_scan import drives, scan_disk; import os; print(drives()); scan_disk(os.path.expanduser('~'))"
+          python -m core.update
+          python -c "import main"

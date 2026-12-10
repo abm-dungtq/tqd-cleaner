@@ -1,0 +1,2 @@
+send2trash>=2.1.0
+pywebview>=5.0
