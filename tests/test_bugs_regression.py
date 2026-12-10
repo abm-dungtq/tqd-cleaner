@@ -640,6 +640,24 @@ class TestSecurityAndPathHardening(unittest.TestCase):
         self.assertNotIn(sub_dir, tree.sizes)
         self.assertEqual(tree.sizes[tree.root], before - sub_size)
 
+    def test_forbidden_self_junction_does_not_block_sibling_temp(self):
+        from core import safety
+
+        local_dir = os.path.join(self.tmp, "FakeLocalAppData")
+        temp_dir = os.path.join(local_dir, "Temp")
+        app_data_link = os.path.join(local_dir, "Application Data")
+        sample_log = os.path.join(temp_dir, "foo.log")
+        os.makedirs(temp_dir)
+        with open(sample_log, "wb") as fh:
+            fh.write(b"ok")
+        os.symlink(local_dir, app_data_link, target_is_directory=True)
+
+        self.assertNotEqual(safety.normalize_path(app_data_link), safety.normalize_path(local_dir))
+        fake_forbidden = [safety.normalize_path(app_data_link)]
+        with patch.object(safety, "NORM_FORBIDDEN_ROOTS", fake_forbidden):
+            self.assertTrue(safety.is_safe_target(sample_log, [temp_dir]))
+            self.assertFalse(safety.is_safe_target(app_data_link, [local_dir]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -232,7 +232,7 @@ def dedup_dir_size(path: str) -> Tuple[int, int]:
                         if e.is_dir(follow_symlinks=False):
                             stack.append(e.path)
                         elif e.is_file(follow_symlinks=False):
-                            st = e.stat(follow_symlinks=False)
+                            st = os.stat(e.path, follow_symlinks=False) if IS_WIN else e.stat(follow_symlinks=False)
                             logi += st.st_size
                             key = (st.st_dev, st.st_ino) if st.st_nlink > 1 and st.st_ino else None
                             if key is None or key not in seen:

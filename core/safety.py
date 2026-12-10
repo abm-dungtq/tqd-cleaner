@@ -81,11 +81,15 @@ def _real_norm(path: str) -> str:
         return str(path).lower()
 
 
+def _is_link_or_junction(path: str) -> bool:
+    return os.path.islink(path) or getattr(os.path, "isjunction", lambda _: False)(path)
+
+
 def normalize_path(path: str) -> str:
     """Chuẩn hóa đường dẫn thực (giải quyết symlink để chống thoát whitelist)."""
     try:
         ab = os.path.abspath(path)
-        if os.path.islink(ab):
+        if _is_link_or_junction(ab):
             ab = os.path.join(os.path.realpath(os.path.dirname(ab)), os.path.basename(ab))
         else:
             ab = os.path.realpath(ab)
@@ -98,6 +102,8 @@ def has_symlink_between(base: str, path: str) -> bool:
     """Kiểm tra có thư mục cha dạng symlink nằm giữa base và path hay không."""
     ab_base = os.path.normcase(os.path.abspath(base))
     rl_base = os.path.normcase(os.path.realpath(base))
+    if os.path.normcase(os.path.abspath(path)) == ab_base or os.path.normcase(os.path.realpath(path)) == rl_base:
+        return False
     cur = os.path.dirname(os.path.abspath(path))
     for _ in range(64):
         nc = os.path.normcase(cur)
@@ -105,7 +111,7 @@ def has_symlink_between(base: str, path: str) -> bool:
             return False
         if IS_MAC and nc in ("/var", "/tmp"):
             return False
-        if os.path.islink(cur):
+        if _is_link_or_junction(cur):
             return True
         parent = os.path.dirname(cur)
         if parent == cur:
@@ -114,7 +120,7 @@ def has_symlink_between(base: str, path: str) -> bool:
     return False
 
 
-NORM_FORBIDDEN_ROOTS: List[str] = [_real_norm(p) for p in RAW_FORBIDDEN_ROOTS]
+NORM_FORBIDDEN_ROOTS: List[str] = [normalize_path(p) for p in RAW_FORBIDDEN_ROOTS]
 NORM_ROOT_DIRS = {
     _real_norm(os.environ.get("WINDIR", r"C:\Windows")),
     _real_norm(USERPROFILE) if USERPROFILE else "",
@@ -161,7 +167,7 @@ def is_safe_target(path: str, allowed_bases: List[str]) -> bool:
     ab_path = os.path.abspath(path)
     for base in allowed_bases:
         ab_base = os.path.abspath(base)
-        if os.path.islink(ab_base):
+        if _is_link_or_junction(ab_base):
             continue
         norm_base = _real_norm(ab_base)
         if norm_base in NORM_ROOT_DIRS:

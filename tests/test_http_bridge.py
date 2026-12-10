@@ -39,20 +39,28 @@ class TestHttpBridge(unittest.TestCase):
             stderr=subprocess.PIPE,
             text=True,
         )
-        deadline = time.monotonic() + 10.0
+        deadline = time.monotonic() + 25.0
         last_err = None
         while time.monotonic() < deadline:
             if cls.proc.poll() is not None:
                 out, err = cls.proc.communicate()
                 raise RuntimeError(f"main.py --web exited early ({cls.proc.returncode}):\n{out}\n{err}")
+            conn = None
             try:
-                with urllib.request.urlopen(f"{cls.base_url}/api/session", timeout=1.0) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    cls.token = data["token"]
+                conn = http.client.HTTPConnection("127.0.0.1", cls.port, timeout=2.0)
+                conn.request("GET", "/api/session")
+                resp = conn.getresponse()
+                raw = resp.read().decode("utf-8")
+                if resp.status == 200:
+                    cls.token = json.loads(raw)["token"]
                     return
+                last_err = RuntimeError(f"HTTP {resp.status}: {raw}")
             except Exception as exc:
                 last_err = exc
-                time.sleep(0.15)
+            finally:
+                if conn is not None:
+                    conn.close()
+            time.sleep(0.15)
         cls.tearDownClass()
         raise RuntimeError(f"HTTP bridge failed to start on {cls.base_url}: {last_err}")
 

@@ -10,8 +10,6 @@ import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import webview
-
 from core.common import IS_WIN
 from core.disk_scan import system_drive
 from core.rules import RULES
@@ -164,6 +162,7 @@ def main():
         print(f"Không tìm thấy {page}. Hãy chạy: cd webui && npm install && npm run build", file=sys.stderr)
         sys.exit(1)
     t = api.theme()
+    import webview
     api._win = webview.create_window("TQD-Cleaner", ("http://localhost:5173" if args.dev else page) + "#" + t,
                                      js_api=api, width=1180, height=780, min_size=(900, 600), background_color=BG[t])
     api._win.events.shown += lambda: api._caption(api.theme())
